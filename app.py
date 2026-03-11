@@ -12,7 +12,7 @@ import smtplib
 
 # Load environment variables
 load_dotenv()
-os.environ["GOOGLE_API_KEY"] = os.getenv("GOOGLE_API_KEY")
+os.environ["OPENAI_API_KEY"] = os.getenv("OPENAI_API_KEY")
 
 # ---------------------------
 # Email Configuration
@@ -25,7 +25,7 @@ app_password = os.getenv("APP_PASSWORD")
 
 # Registered users
 registered_users = [
-    "vimal0162003@gmail.com",
+    "USER@gmail.com",
 ]
 
 def send_email_alert(disaster_type, safety_message):
@@ -133,3 +133,4 @@ if uploaded_file is not None:
         # ---------------------------
         with st.spinner('Sending alerts to users...'):
             send_email_alert(predicted_label.capitalize(), safety_message)
+
